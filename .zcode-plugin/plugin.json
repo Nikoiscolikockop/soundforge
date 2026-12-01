@@ -1,0 +1,23 @@
+{
+  "name": "soundforge",
+  "version": "0.1.0",
+  "description": "AI-native sound synthesis: sound effects, SFX and instrumental/beats generation from Python. Ships the SoundForge skill and an MCP server so any AI can synthesize audio locally - no models, no API keys.",
+  "author": {
+    "name": "Nikoiscolikockop"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Nikoiscolikockop/soundforge",
+  "skills": "skills",
+  "mcpServers": {
+    "soundforge": {
+      "type": "stdio",
+      "command": "soundforge",
+      "args": ["serve"],
+      "cwd": "${ZCODE_PROJECT_DIR}",
+      "env": {
+        "SOUNDFORGE_OUT": "${ZCODE_PROJECT_DIR}/out"
+      },
+      "isolation": "workspace"
+    }
+  }
+}

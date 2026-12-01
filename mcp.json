@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "soundforge": {
+      "command": "soundforge",
+      "args": ["serve"],
+      "env": {
+        "SOUNDFORGE_OUT": "${workspaceFolder}/out"
+      }
+    }
+  }
+}

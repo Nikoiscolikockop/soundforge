@@ -1,0 +1,40 @@
+# SoundForge
+
+> AI-native sound synthesis engine for Python: the AI writes Python, SoundForge is the synthesizer.
+> Install: `pip install git+https://github.com/Nikoiscolikockop/soundforge.git`
+
+## What SoundForge is
+
+SoundForge lets any AI create real audio - sound effects, SFX packs, instrumental loops and beats - by writing Python. It is pure Python with no pretrained models and no API keys: oscillators, noise, envelopes, filters, reverb and a music engine produce everything mathematically, like a classic synthesizer. It ships a fluent builder (`soundforge.new_sound()`), 77 preset sound effects whose recipes double as templates, a track builder (`soundforge.new_track(bpm, key, scale)`) for drum patterns/basslines/chord progressions/arps/melodies, WAV/MP3/OGG/FLAC export, a text spectrogram so agents can verify sounds without ears, an MCP server, a sandboxed runner, a CLI and a packaged agent skill.
+
+## Module map
+
+- `soundforge` (top level): `new_sound()` -> SoundBuilder (effects), `new_track(bpm, key, scale)` -> TrackBuilder (instrumentals), `preset(name, pitch, speed, seed)`, `list_presets()`, `scale_notes()`, `progression_chords()`, `export()`, `read_wav()`, `to_data_uri()`.
+- `soundforge.core`: the `Sound` buffer - mono/stereo, every operation returns a new Sound; chainable effects/envelopes live on the class (`s.lowpass(800).reverb(...)`).
+- `soundforge.osc`: `sine/square/saw/triangle/pulse(freq_or_callable, dur)`, `sweep(f0, f1, dur, shape, curve)`, `fm(carrier, ratio, index)`, `noise(dur, color, seed)`, `silence`.
+- `soundforge.env`: `decay/perc/adsr/ar/tremolo/gate/swell/segments(n, ...)` returning sample lists; also bound as Sound methods.
+- `soundforge.fx`: `lowpass/highpass/bandpass/notch/resonant_*/lowshelf/highshelf/eq` (cutoff can be `callable(t)->Hz`), `delay/pingpong_delay/reverb/chorus/flanger/ring_mod/autowah`, `distort/bitcrush/compressor/pitch_shift/tape_stop/vinyl/formant`.
+- `soundforge.music`: `note_freq('A4')`, `melody("C4 E4 G4 C5:2")`, `chord`, `arpeggio`, `drum(name)`, `drums("K.h.S.h.")`.
+- `soundforge.presets`: 77 recipes; `preset(name, sr, seed, pitch, speed)` with fuzzy name matching and `list_presets(query)`.
+- `soundforge.track`: TrackBuilder - `drums/bass/bass_root/chords/arp/melody/stabs/fill/repeat_layers/loop`, 16th-note grid, swing; plus music theory (`scale_notes`, `progression_chords`, 12 scales).
+- `soundforge.analyze`: `stats/describe/validate/spectrogram/ascii_spectrogram/waveform/ascii_waveform/dominant_freq/spectral_centroid/save_spectrogram_png`.
+- `soundforge.export`: `export(s, path)` by extension, `write_wav/read_wav/write_float32/write_json/to_data_uri/ffmpeg_available`.
+- `soundforge.builder`: the fluent SoundBuilder with the full chain (sources, envelopes, filters, effects, self-check, export).
+- `soundforge.tools`: `cli` (`soundforge presets/render/run/describe/serve`), `mcp_server` (6 tools, stdio), `sandbox.SoundForgeSandbox` (run AI code, collect `out/`), `play`.
+
+## Golden rules for AI agents
+
+1. Start from presets or tracks: `sf.preset('explosion', seed=3)` or `t = sf.new_track(bpm=140, key='A', scale='minor')`, then customise by chaining. Only build fully custom chains when no preset fits.
+2. Always self-check: `print(b.describe())` and fix every problem in `b.validate()` before export. Validation catches silence, clipping, DC offset and abrupt edges.
+3. Fade and normalize before delivery: `b.normalize(0.9).fade(0.003, 0.02)`.
+4. Write all output files to `out/` (`os.makedirs('out', exist_ok=True)` first). `b.export('out/x.wav')` - the extension picks `.wav`/`.json`/`.raw`/`.mp3`/`.ogg`/`.flac`.
+5. Verify by reading text: `b.spectrogram()` (low freqs at the bottom) and `b.waveform()` are the agent's ears.
+6. Seeds (`seed=42`) make randomised presets reproducible; change the seed for variations, `pitch`/`speed` for takes.
+7. Copy the closest `examples/` script as your template: `quickstart.py`, `custom_effect.py`, `game_loop.py`, `battle_theme.py`.
+
+## Key documents
+
+- `AI_SDK_SPEC.md` - complete token-efficient API reference; start here.
+- `docs/CHATBOT_INTEGRATION.md` - plug SoundForge into any chatbot: system prompt + sandbox + self-repair loop.
+- `docs/ARCHITECTURE.md` - data flow and module responsibilities.
+- `examples/` - four runnable end-to-end scripts.

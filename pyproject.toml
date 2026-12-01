@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "soundforge"
+version = "0.1.0"
+description = "AI-native sound synthesis engine - the AI writes Python, SoundForge is the synthesizer"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "SoundForge Contributors"},
+]
+keywords = [
+    "audio",
+    "sound-effects",
+    "sfx",
+    "synthesizer",
+    "procedural-audio",
+    "music",
+    "beats",
+    "instrumentals",
+    "chiptune",
+    "game-audio",
+    "ai",
+    "agents",
+    "llm",
+    "mcp",
+    "wav",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: Multimedia :: Sound/Audio :: Synthesis",
+    "Topic :: Multimedia :: Sound/Audio :: Conversion",
+    "Topic :: Games/Entertainment",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.optional-dependencies]
+render = ["pillow>=9.0"]
+dev = ["pillow>=9.0", "pytest>=7.0"]
+
+[project.scripts]
+soundforge = "soundforge.tools.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Nikoiscolikockop/soundforge"
+Documentation = "https://github.com/Nikoiscolikockop/soundforge/tree/main/docs"
+Issues = "https://github.com/Nikoiscolikockop/soundforge/issues"
+
+[tool.setuptools.packages.find]
+include = ["soundforge*"]
+
+[tool.pytest.ini_options]
+markers = [
+    "slow: long-running tests (full preset sweeps)",
+]
